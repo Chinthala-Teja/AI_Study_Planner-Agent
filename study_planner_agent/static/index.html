@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Study Planner AI Agent</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📚 AI-Powered Study Planner</h1>
+            <p>Convert your syllabus into an optimized day-by-day study plan</p>
+        </header>
+
+        <main>
+            <section class="input-section">
+                <h2>Create Your Study Plan</h2>
+                
+                <form id="planForm">
+                    <!-- Exam Name -->
+                    <div class="form-group">
+                        <label for="examName">Exam Name/Subject</label>
+                        <input 
+                            type="text" 
+                            id="examName" 
+                            placeholder="e.g., Data Structures & Algorithms"
+                            value="Data Structures & Algorithms"
+                        >
+                    </div>
+
+                    <!-- Days Available -->
+                    <div class="form-group">
+                        <label for="daysAvailable">Days Available</label>
+                        <input 
+                            type="number" 
+                            id="daysAvailable" 
+                            min="1" 
+                            max="365"
+                            value="21"
+                        >
+                    </div>
+
+                    <!-- Hours Per Day -->
+                    <div class="form-group">
+                        <label for="hoursPerDay">Study Hours Per Day</label>
+                        <input 
+                            type="number" 
+                            id="hoursPerDay" 
+                            min="1" 
+                            max="16"
+                            value="6"
+                        >
+                    </div>
+
+                    <!-- Topics -->
+                    <div class="form-group">
+                        <label for="topics">Topics/Chapters (one per line)</label>
+                        <textarea 
+                            id="topics" 
+                            placeholder="Arrays&#10;Linked Lists&#10;Trees&#10;Graphs&#10;Dynamic Programming"
+                            rows="6"
+                        >Arrays
+Linked Lists
+Trees
+Graphs
+Stack & Queue
+Hash Tables
+Sorting Algorithms
+Dynamic Programming</textarea>
+                    </div>
+
+                    <button type="submit" id="generateBtn" class="btn-primary">
+                        ✨ Generate Study Plan
+                    </button>
+                </form>
+            </section>
+
+            <!-- Loading State -->
+            <div id="loading" class="loading hidden">
+                <div class="spinner"></div>
+                <p>AI is creating your personalized study plan...</p>
+            </div>
+
+            <!-- Output Section -->
+            <section id="outputSection" class="output-section hidden">
+                <h2>📅 Your Study Plan</h2>
+                
+                <!-- Plan Summary -->
+                <div class="summary-box">
+                    <h3 id="planTitle"></h3>
+                    <p id="planStrategy"></p>
+                    <div class="stats">
+                        <div class="stat"><strong id="totalDays"></strong><br>Days</div>
+                        <div class="stat"><strong id="totalTopics"></strong><br>Topics</div>
+                        <div class="stat"><strong id="avgHoursPerDay"></strong><br>Hours/Day</div>
+                    </div>
+                </div>
+
+                <!-- Key Milestones -->
+                <div class="milestones-box">
+                    <h4>🎯 Key Milestones</h4>
+                    <ul id="milestonesList"></ul>
+                </div>
+
+                <!-- Daily Plans Tabs -->
+                <div class="daily-plans-container">
+                    <div class="tabs-header" id="tabsHeader"></div>
+                    <div id="dailyPlansContent"></div>
+                </div>
+
+                <!-- Revision Schedule -->
+                <div class="revision-box">
+                    <h4>🔄 Revision Schedule</h4>
+                    <div id="revisionSchedule"></div>
+                </div>
+
+                <!-- Resources -->
+                <div class="resources-box">
+                    <h4>📖 Suggested Resources</h4>
+                    <ul id="resourcesList"></ul>
+                </div>
+
+                <button id="downloadBtn" class="btn-secondary">📥 Download as JSON</button>
+            </section>
+
+            <!-- Error Section -->
+            <div id="errorSection" class="error-section hidden">
+                <h3>❌ Error</h3>
+                <p id="errorMessage"></p>
+                <button onclick="location.reload()" class="btn-secondary">Try Again</button>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
